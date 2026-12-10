@@ -7,6 +7,7 @@ import { CasaPorEtapas } from "./videos/CasaPorEtapas";
 import { MitosYRealidades } from "./videos/MitosYRealidades";
 import { PruebaTarjeta } from "./videos/PruebaTarjeta";
 import { calcularReel, ReelReal } from "./videos/ReelReal";
+import { OBRA_JOSUE_SEG, ObraJosue } from "./videos/ObraJosue";
 
 const base = { fps: FPS, width: W, height: H };
 
@@ -21,6 +22,9 @@ export const RemotionRoot: React.FC = () => (
       <Composition id="anteproyecto-a-entrega-verde" component={AnteproyectoAEntrega} durationInFrames={tiempos("anteproyecto-a-entrega").frames} {...base} defaultProps={{ showSafeZone: false, modoObra: "verde" as const }} />
       <Composition id="anteproyecto-a-entrega-marcador" component={AnteproyectoAEntrega} durationInFrames={tiempos("anteproyecto-a-entrega").frames} {...base} defaultProps={{ showSafeZone: false, modoObra: "placeholder" as const }} />
       <Composition id="mitos-y-realidades" component={MitosYRealidades} durationInFrames={tiempos("mitos-y-realidades").frames} {...base} defaultProps={{ showSafeZone: false }} />
+    </Folder>
+    <Folder name="Obra">
+      <Composition id="obra-josue-san-ramon" component={ObraJosue} durationInFrames={Math.round(OBRA_JOSUE_SEG * FPS)} {...base} defaultProps={{ showSafeZone: false }} />
     </Folder>
     <Folder name="ReelReal">
       {Object.entries(reels).map(([id, config]) => (

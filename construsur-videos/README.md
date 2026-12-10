@@ -79,3 +79,10 @@ python scripts/musica.py      # public/musica/<id>.wav (solo música) + public/a
 - Video 4: validar cada «realidad» con los socios (mitos 1 y 3).
 - Reels: autorización firmada de testimonios; cargo de Josué y Kenneth; clips reales a cámara.
 - Logo en SVG para mejor calidad (el PNG funciona).
+
+## Bitácora de obra · Josué en San Ramón (`obra-josue-san-ramon`)
+
+- Clip: `public/clips/img-6434.mp4` (convertido del IMG_6434.mov del iPhone, no se sube a git). Se corta en 44,6 s, antes del detrás de cámaras.
+- Subtítulos: `src/data/subs-img-6434.json` (palabra por palabra) y `public/subs/img-6434.srt`. Son solo lo que Josué dice; no se agregan frases.
+- Textos editables (super, rótulos técnicos, día, lugar, cierre): `src/data/obraJosue.ts`.
+- Audio: `bash scripts/audio_obra.sh` limpia la voz original y luego `python3 scripts/musica.py obra-josue-san-ramon` le agrega la música.

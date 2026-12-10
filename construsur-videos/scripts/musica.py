@@ -286,6 +286,16 @@ ESTILOS = {
     "a-donde-va-su-dinero": estilo_dinero,
     "anteproyecto-a-entrega": estilo_recorrido,
     "mitos-y-realidades": estilo_mitos,
+    "obra-josue-san-ramon": estilo_construccion,
+}
+
+# Videos con audio grabado en obra (no ElevenLabs): tiempos fijos para la música
+# y la voz sale del clip original (ver scripts/audio_obra.sh)
+EXTRA = {
+    "obra-josue-san-ramon": {
+        "total": 48.2,
+        "bloques": {**{f"e{i+1}": {"inicio": x} for i, x in enumerate([3.0, 8.2, 18.3, 30.1, 41.9])}, "final": {"inicio": 44.6}},
+    },
 }
 
 # Nivel de la música: sutil, por debajo de la voz (la voz está a −16 LUFS)
@@ -294,7 +304,7 @@ MUSICA_LUFS = -27
 
 def main():
     ids = sys.argv[1:] or list(ESTILOS)
-    tiempos = json.load(open(os.path.join(ROOT, "src/data/tiempos.json")))
+    tiempos = {**json.load(open(os.path.join(ROOT, "src/data/tiempos.json"))), **EXTRA}
     os.makedirs(os.path.join(ROOT, "public/musica"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "public/audio"), exist_ok=True)
     for vid in ids:
@@ -304,7 +314,8 @@ def main():
         raw = os.path.join(ROOT, f"public/musica/{vid}.raw.wav")
         sf.write(raw, st.astype(np.float32), SR)
         mus = os.path.join(ROOT, f"public/musica/{vid}.wav")
-        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"loudnorm=I={MUSICA_LUFS}:TP=-3:LRA=11", "-ar", str(SR), mus], check=True, stdin=subprocess.DEVNULL)
+        lufs = MUSICA_LUFS - (2 if vid in EXTRA else 0)  # audio de obra trae ruido: música un poco más baja
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", raw, "-af", f"loudnorm=I={lufs}:TP=-3:LRA=11", "-ar", str(SR), mus], check=True, stdin=subprocess.DEVNULL)
         os.remove(raw)
         voz = os.path.join(ROOT, f"public/voz/{vid}.wav")
         out = os.path.join(ROOT, f"public/audio/{vid}.wav")
@@ -318,4 +329,5 @@ def main():
         print(f"{vid}: {dur:.1f}s → public/musica/{vid}.wav + public/audio/{vid}.wav")
 
 
-main()
+if __name__ == "__main__":
+    main()
