@@ -1,0 +1,36 @@
+{
+  "name": "construsur-videos",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/inter-tight": "^5.3.1",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/fonts": "^4.0.549",
+    "@remotion/media-parser": "^4.0.549",
+    "@remotion/media-utils": "^4.0.549",
+    "@remotion/renderer": "^4.0.549",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.549"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render:prueba": "node scripts/render.mjs prueba-tarjeta",
+    "render:casa-por-etapas": "node scripts/render.mjs casa-por-etapas casa-por-etapas-con-obra",
+    "render:a-donde-va-su-dinero": "node scripts/render.mjs a-donde-va-su-dinero",
+    "render:anteproyecto-a-entrega": "node scripts/render.mjs anteproyecto-a-entrega anteproyecto-a-entrega-verde",
+    "render:mitos-y-realidades": "node scripts/render.mjs mitos-y-realidades",
+    "render:reel": "node scripts/render.mjs --reel",
+    "render:all": "node scripts/render.mjs all",
+    "qa": "node scripts/render.mjs --qa"
+  }
+}

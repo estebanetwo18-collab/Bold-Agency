@@ -1,0 +1,7 @@
+1
+00:00:00,300 --> 00:00:02,600
+Este es un subtítulo de prueba para revisar la plantilla.
+
+2
+00:00:02,800 --> 00:00:05,600
+Las palabras se resaltan en naranja mientras se dicen, ¿sí?
