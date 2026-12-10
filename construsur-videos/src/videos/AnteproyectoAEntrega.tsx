@@ -44,7 +44,7 @@ export const AnteproyectoAEntrega: React.FC<BaseProps & { modoObra?: ModoObra; v
 
   return (
     <Base showSafeZone={showSafeZone} sinFondo>
-      {voz ? <Audio src={staticFile("voz/anteproyecto-a-entrega.wav")} /> : null}
+      {voz ? <Audio src={staticFile("audio/anteproyecto-a-entrega.wav")} /> : null}
       {/* Fondos que cambian con cada paso */}
       <FotoFondo src="sitio/hero-desktop.webp" zoom={[1.1, 1.2]} durMov={STOP_T[0]} brillo={0.7} posicion="35% center" />
       {FONDOS.map((src, i) => {

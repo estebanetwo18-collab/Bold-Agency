@@ -59,6 +59,15 @@ Agregue el clip en `public/clips/<nombre>.mp4` (o foto en `public/fotos`), los s
 `public/subs/<nombre>.srt` o `.json` (`[{start, end, text}]`), y la configuración en `src/data/reels.ts`.
 Si el clip es horizontal: `encuadre: "recorte"` (centro 9:16) o `"ajustar"` (completo sobre fondo difuminado).
 
+## Música
+`scripts/musica.py` compone música original para cada video (sin derechos de terceros), con estilo propio:
+construcción (Re mayor, crece por etapas), dinero (La menor, pulso de reloj), recorrido (Fa mayor, secuencia en
+movimiento) y mitos (Sol mayor, marimba con swing). Las capas entran siguiendo los bloques de la voz y la música
+baja sola cuando habla Josué. Mezcla final a −14 LUFS.
+```bash
+python scripts/musica.py      # public/musica/<id>.wav (solo música) + public/audio/<id>.wav (voz + música)
+```
+
 ## Imágenes
 `public/sitio/` contiene fotos y el video del hero de constru-sur.vercel.app. Son **imágenes referenciales**
 (renders), por eso los videos llevan la etiqueta «Imagen referencial». La toma de dron es real y se rotula «Video real».

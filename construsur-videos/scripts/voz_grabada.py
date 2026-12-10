@@ -51,31 +51,33 @@ def main():
         for blk in difflib.SequenceMatcher(None, gw, rw, autojunk=False).get_matching_blocks():
             for j in range(blk.size):
                 mapa[blk.a + j] = blk.b + j
-        sil = silencios(wav)
         dur_total = len(audio) / sr
+        # envolvente de energía (ventanas de 10 ms, suavizada a 50 ms)
+        hop = int(0.01 * sr)
+        nfr = len(audio) // hop
+        en = np.sqrt(np.mean(audio[: nfr * hop].reshape(nfr, hop) ** 2, axis=1))
+        en = np.convolve(en, np.ones(5) / 5, mode="same")
         cortes = []
         for i in range(1, len(bloques)):
-            g0 = gblk.index(i)  # primera palabra del bloque i en el guion
-            # primera palabra emparejada desde ahí
-            r = next((mapa[g] for g in range(g0, len(gw)) if g in mapa), None)
-            if r is None or r == 0:
-                cortes.append(cortes[-1] + 0.5 if cortes else 0.5); continue
-            # retroceder si palabras previas del mismo bloque no se emparejaron
-            r -= sum(1 for g in range(g0, len(gw)) if g not in mapa and (g == g0 or g - 1 not in mapa) and g < gw.index(gw[g0]) + 1)
+            g0 = gblk.index(i)
+            r = next((mapa[g] - (g - g0) for g in range(g0, len(gw)) if g in mapa), None)
+            r = max(1, min(r if r is not None else 1, len(words) - 1))
             a0, a1 = words[r - 1].end, words[r].start
-            cand = [(min(abs(x - a1), abs(y - a0)), x, y) for x, y in sil if y > a0 - 0.25 and x < a1 + 0.25]
-            if cand:
-                _, x, y = min(cand)
-                cortes.append(min(y, a1 + 0.05) - 0.04 if y - x > 0.06 else (x + y) / 2)
-            else:
-                cortes.append((a0 + a1) / 2)
+            lo, hi = min(a0, a1) - 0.3, max(a0, a1) + 0.3
+            if cortes:
+                lo = max(lo, cortes[-1] + 0.3)
+            f0, f1 = int(lo / 0.01), max(int(lo / 0.01) + 1, int(hi / 0.01))
+            k = f0 + int(np.argmin(en[f0:f1]))
+            cortes.append(k * 0.01 + 0.005)
+        ref = np.percentile(en, 90)
+        print(f"{vid}: energía en cada corte (dB bajo la voz):", " ".join(f"{20*np.log10(en[int(c/0.01)]/ref+1e-9):.0f}" for c in cortes))
         lims = [0.0] + cortes + [dur_total]
         t = INICIO
         partes, bl = [], {}
         for i, b in enumerate(bloques):
             cut = os.path.join(tmp, f"{i}.wav")
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", wav, "-ss", f"{lims[i]:.3f}", "-to", f"{lims[i+1]:.3f}", "-af",
-                            "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,afade=t=in:d=0.01",
+                            "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.06,areverse,afade=t=in:d=0.015,areverse,afade=t=in:d=0.04,areverse",
                             cut], check=True, stdin=subprocess.DEVNULL)
             d = sf.info(cut).duration
             largo = max(b.get("min", 0), LEAD + d + RESPIRO)

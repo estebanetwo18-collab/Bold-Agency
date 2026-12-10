@@ -28,7 +28,7 @@ export const MitosYRealidades: React.FC<BaseProps & { voz?: boolean }> = ({ show
 
   return (
     <Base showSafeZone={showSafeZone} sinFondo>
-      {voz ? <Audio src={staticFile("voz/mitos-y-realidades.wav")} /> : null}
+      {voz ? <Audio src={staticFile("audio/mitos-y-realidades.wav")} /> : null}
       <FotoFondo src="sitio/carpintero.webp" durMov={finalStart} zoom={[1.15, 1.35]} posicion="62% center" brillo={0.75} blur={3} />
       <Velo opacidad={0.6} />
       <Degradado />

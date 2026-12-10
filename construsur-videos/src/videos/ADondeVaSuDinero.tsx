@@ -23,7 +23,7 @@ export const ADondeVaSuDinero: React.FC<BaseProps & { voz?: boolean }> = ({ show
 
   return (
     <Base showSafeZone={showSafeZone} sinFondo>
-      {voz ? <Audio src={staticFile("voz/a-donde-va-su-dinero.wav")} /> : null}
+      {voz ? <Audio src={staticFile("audio/a-donde-va-su-dinero.wav")} /> : null}
       <FotoFondo src="sitio/planos.webp" durMov={fin} zoom={[1.1, 1.3]} posicion="40% center" brillo={0.8} blur={2} />
       <Velo opacidad={0.55} />
       <Degradado />

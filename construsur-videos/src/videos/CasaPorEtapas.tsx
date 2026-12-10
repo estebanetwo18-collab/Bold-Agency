@@ -21,7 +21,7 @@ export const CasaPorEtapas: React.FC<BaseProps & { conObra?: boolean; voz?: bool
 
   return (
     <Base showSafeZone={showSafeZone} sinFondo>
-      {voz ? <Audio src={staticFile(`voz/${conObra ? "casa-por-etapas-con-obra" : "casa-por-etapas"}.wav`)} /> : null}
+      {voz ? <Audio src={staticFile(`audio/${conObra ? "casa-por-etapas-con-obra" : "casa-por-etapas"}.wav`)} /> : null}
 
       {/* Fondo: el time-lapse del sitio, cada tramo sincronizado con su etapa */}
       <AbsoluteFill>
