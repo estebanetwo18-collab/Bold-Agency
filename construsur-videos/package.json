@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "dependencies": {
+    "@fontsource/archivo": "^5.3.1",
     "@fontsource/inter": "^5.3.1",
     "@fontsource/inter-tight": "^5.3.1",
     "@remotion/bundler": "^4.0.549",
@@ -31,6 +32,7 @@
     "render:mitos-y-realidades": "node scripts/render.mjs mitos-y-realidades",
     "render:reel": "node scripts/render.mjs --reel",
     "render:all": "node scripts/render.mjs all",
-    "qa": "node scripts/render.mjs --qa"
+    "qa": "node scripts/render.mjs --qa",
+    "voz": "python3 scripts/voz.py --modelos modelos-voz"
   }
 }

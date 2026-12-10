@@ -1,36 +1,50 @@
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { CierreFoto } from "../components/CierreFoto";
+import { Chip, Degradado, FotoFondo, Grano, MarcaS, Progreso, Resplandor, Velo } from "../components/Estilo";
 import { Base, BaseProps } from "../components/Base";
 import { Etiqueta } from "../components/Etiqueta";
-import { TarjetaFinal } from "../components/TarjetaFinal";
 import { Trazo } from "../components/Trazo";
 import { mitosYRealidades as D } from "../data/mitosYRealidades";
-import { C, EASE, FONT_TEXTO, FONT_TITULAR, prog } from "../theme";
+import { C, EASE, FONT_TEXTO, FONT_TITULAR, prog, tiempos } from "../theme";
 
-// Tiempos por tarjeta: entra, voltea, sale (s)
-const T = [
-  { entra: 2.0, voltea: 3.4, sale: 6.0 },
-  { entra: 6.0, voltea: 7.4, sale: 10.0 },
-  { entra: 10.0, voltea: 11.4, sale: 12.9 },
-];
-const CARD = { x: 110, y: 560, w: 860, h: 860 };
+// Tiempos por tarjeta (salen de la voz en off): entra, voltea, sale
+const TT = tiempos("mitos-y-realidades");
+const T = [1, 2, 3].map((n) => ({
+  entra: TT.ini(`m${n}`) - 0.25,
+  voltea: TT.ini(`r${n}`) - 0.15,
+  sale: n < 3 ? TT.ini(`m${n + 1}`) - 0.25 : TT.ini("final") - 0.3,
+}));
+const CARD = { x: 90, y: 610, w: 900, h: 790 };
 
-export const MitosYRealidades: React.FC<BaseProps> = ({ showSafeZone }) => {
+export const MitosYRealidades: React.FC<BaseProps & { voz?: boolean }> = ({ showSafeZone, voz = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
   // titular con sacudida suave que se amortigua
   const tin = prog(frame, 0.1, 0.8);
   const shake = t < 1.6 ? Math.sin(t * 28) * 7 * Math.max(0, 1 - t / 1.4) : 0;
-  const salidaTitular = prog(frame, 12.8, 0.4);
+  const finalStart = TT.ini("final");
+  const salidaTitular = prog(frame, finalStart - 0.3, 0.4);
 
   return (
-    <Base showSafeZone={showSafeZone}>
-      <Etiqueta opacity={prog(frame, 0.3, 0.8) * (1 - salidaTitular)} />
+    <Base showSafeZone={showSafeZone} sinFondo>
+      {voz ? <Audio src={staticFile("voz/mitos-y-realidades.wav")} /> : null}
+      <FotoFondo src="sitio/carpintero.webp" durMov={finalStart} zoom={[1.15, 1.35]} posicion="62% center" brillo={0.75} blur={3} />
+      <Velo opacidad={0.6} />
+      <Degradado />
+      <Resplandor x={80} y={20} r={50} o={0.16} />
+      <MarcaS o={0.045} />
+      <Etiqueta texto="Imagen referencial" opacity={prog(frame, 0.3, 0.8) * (1 - salidaTitular)} />
+      <AbsoluteFill style={{ opacity: 1 - salidaTitular }}>
+        <Chip texto="MITOS Y REALIDADES" y={290} start={0.05} size={26} />
+        <Progreso total={3} inicios={T.map((x) => x.entra + 0.25)} y={1430} />
+      </AbsoluteFill>
       <div
         style={{
           position: "absolute",
-          left: 90,
-          top: 300,
+          left: 70,
+          top: 360,
+          width: 940,
           fontFamily: FONT_TITULAR,
           fontWeight: 800,
           letterSpacing: "-0.03em",
@@ -39,15 +53,15 @@ export const MitosYRealidades: React.FC<BaseProps> = ({ showSafeZone }) => {
           transform: `translateY(${(1 - tin) * 60}px) rotate(${shake * 0.25}deg) translateX(${shake}px)`,
         }}
       >
-        <div style={{ fontSize: 120, color: C.crema }}>{D.titular[0].texto}</div>
-        <div style={{ fontSize: 76, color: C.naranja }}>{D.titular[1].texto}</div>
+        <div style={{ fontSize: 96, color: C.crema, textShadow: "0 6px 40px rgba(0,0,0,0.55)" }}>{D.titular[0].texto} <span style={{ color: C.naranja }}>{D.titular[1].texto}</span></div>
       </div>
 
       {D.mitos.map((m, i) => (
         <Tarjeta key={i} i={i} mito={m.mito} realidad={m.realidad} icono={m.icono} />
       ))}
 
-      <TarjetaFinal lineas={D.cierre} cta={D.cta} start={13.1} />
+      <CierreFoto start={finalStart} foto="sitio/prestige-exterior-piscina.webp" lineas={D.cierre} cta={D.cta} />
+      <Grano />
     </Base>
   );
 };
@@ -105,8 +119,9 @@ const Cara: React.FC<{ lado: "mito" | "realidad"; texto: string; n: number; icon
         backfaceVisibility: "hidden",
         WebkitBackfaceVisibility: "hidden",
         transform: esMito ? undefined : "rotateY(180deg)",
-        background: esMito ? C.superficie : C.tarjeta,
-        border: `3px solid ${esMito ? C.marron : C.naranja}`,
+        background: esMito ? "rgba(27,24,18,0.9)" : C.crema,
+        border: esMito ? `2px solid ${C.marron}` : "none",
+        boxShadow: "0 40px 100px rgba(0,0,0,0.5)",
         padding: 70,
         display: "flex",
         flexDirection: "column",
@@ -127,7 +142,7 @@ const Cara: React.FC<{ lado: "mito" | "realidad"; texto: string; n: number; icon
         >
           {esMito ? D.etiquetaMito : D.etiquetaRealidad}
         </div>
-        <div style={{ fontFamily: FONT_TITULAR, fontWeight: 800, fontSize: 40, color: esMito ? C.marron : C.linea }}>
+        <div style={{ fontFamily: FONT_TITULAR, fontWeight: 800, fontSize: 40, color: esMito ? C.linea : "#b9ad9c" }}>
           0{n}/03
         </div>
       </div>
@@ -139,14 +154,14 @@ const Cara: React.FC<{ lado: "mito" | "realidad"; texto: string; n: number; icon
             fontSize: size,
             lineHeight: 1.08,
             letterSpacing: "-0.03em",
-            color: esMito ? C.gris : C.crema,
+            color: esMito ? C.crema : C.negro,
           }}
         >
           {esMito ? `«${texto}»` : texto}
         </div>
       </div>
       {esMito ? (
-        <div style={{ height: 6, width: 160, background: C.marron }} />
+        <div style={{ height: 6, width: 160, background: C.naranja }} />
       ) : (
         <svg width={720} height={240} viewBox="0 0 720 240" style={{ overflow: "visible" }}>
           <Icono tipo={icono!} start={iconStart} />
@@ -162,7 +177,7 @@ const Icono: React.FC<{ tipo: string; start: number }> = ({ tipo, start }) => {
     return (
       <g transform="translate(0 10)">
         <Trazo d="M0 0 H300 V210 H0 Z" start={s} dur={0.6} color={C.naranja} width={5} />
-        <Trazo d="M140 0 V110 M0 110 H90 M140 110 H300 M200 110 V210" start={s + 0.3} dur={0.6} color={C.crema} width={3} />
+        <Trazo d="M140 0 V110 M0 110 H90 M140 110 H300 M200 110 V210" start={s + 0.3} dur={0.6} color={C.negro} width={3} />
         <Trazo d="M90 110 a50 50 0 0 1 50 -50" start={s + 0.5} dur={0.4} color={C.naranja} width={3} />
       </g>
     );
@@ -172,7 +187,7 @@ const Icono: React.FC<{ tipo: string; start: number }> = ({ tipo, start }) => {
       <g transform="translate(110 115)">
         <Trazo d="M0 -90 a90 90 0 1 1 -0.01 0" start={s} dur={0.7} color={C.naranja} width={8} />
         <Trazo d="M64 64 L130 130" start={s + 0.45} dur={0.35} color={C.naranja} width={16} />
-        <Trazo d="M-48 30 V0 M-16 30 V-30 M16 30 V-12 M48 30 V-50" start={s + 0.5} dur={0.5} color={C.crema} width={10} />
+        <Trazo d="M-48 30 V0 M-16 30 V-30 M16 30 V-12 M48 30 V-50" start={s + 0.5} dur={0.5} color={C.negro} width={10} />
       </g>
     );
   }
@@ -180,7 +195,7 @@ const Icono: React.FC<{ tipo: string; start: number }> = ({ tipo, start }) => {
     <g transform="translate(0 0)">
       <Trazo d="M0 30 H260 V230 H0 Z" start={s} dur={0.7} color={C.naranja} width={5} />
       <Trazo d="M0 80 H260" start={s + 0.3} dur={0.3} color={C.naranja} width={5} />
-      <Trazo d="M60 0 V50 M200 0 V50" start={s + 0.35} dur={0.3} color={C.crema} width={8} />
+      <Trazo d="M60 0 V50 M200 0 V50" start={s + 0.35} dur={0.3} color={C.negro} width={8} />
       <Trazo d="M30 120 h30 M100 120 h30 M170 120 h30 M30 170 h30 M100 170 h30" start={s + 0.5} dur={0.5} color={C.gris} width={8} />
       <Trazo d="M165 160 l18 18 l34 -40" start={s + 0.8} dur={0.35} color={C.naranja} width={8} />
     </g>

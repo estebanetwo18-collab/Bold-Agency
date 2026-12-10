@@ -17,7 +17,9 @@ export const Titular: React.FC<{
   stagger?: number;
   palabraPorPalabra?: boolean;
   width?: number;
-}> = ({ lineas, x = 90, y, size = 96, align = "left", start = 0, stagger = 0.12, palabraPorPalabra, width = 900 }) => {
+  sombra?: boolean;
+  colorBase?: string;
+}> = ({ lineas, x = 70, y, size = 96, align = "left", start = 0, stagger = 0.12, palabraPorPalabra, width = 940, sombra = true, colorBase = C.crema }) => {
   const frame = useCurrentFrame();
   let wordIndex = 0;
   return (
@@ -32,14 +34,15 @@ export const Titular: React.FC<{
         fontWeight: 800,
         fontSize: size,
         lineHeight: 1.04,
-        letterSpacing: "-0.03em",
+        letterSpacing: "-0.035em",
+        textShadow: sombra ? "0 6px 40px rgba(0,0,0,0.55)" : undefined,
       }}
     >
       {lineas.map((l, i) => {
         if (palabraPorPalabra) {
           const words = l.texto.split(" ");
           return (
-            <div key={i} style={{ color: l.acento ? C.naranja : C.crema }}>
+            <div key={i} style={{ color: l.acento ? C.naranja : colorBase }}>
               {words.map((w, j) => {
                 const p = prog(frame, start + wordIndex++ * stagger, 0.6);
                 return (
@@ -64,7 +67,7 @@ export const Titular: React.FC<{
           <div
             key={i}
             style={{
-              color: l.acento ? C.naranja : C.crema,
+              color: l.acento ? C.naranja : colorBase,
               opacity: p,
               transform: `translateY(${(1 - p) * 60}px)`,
             }}

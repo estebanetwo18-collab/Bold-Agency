@@ -1,17 +1,20 @@
-import { AbsoluteFill, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, interpolate, OffthreadVideo, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
+import { CierreFoto } from "../components/CierreFoto";
+import { Chip, Degradado, FotoFondo, Grano, MarcaS, Progreso, Resplandor, Velo } from "../components/Estilo";
 import { Base, BaseProps } from "../components/Base";
 import { Etiqueta } from "../components/Etiqueta";
-import { TarjetaFinal } from "../components/TarjetaFinal";
 import { Titular } from "../components/Titular";
 import { Trazo } from "../components/Trazo";
 import { anteproyectoAEntrega as D } from "../data/anteproyectoAEntrega";
-import { C, EASE, FONT_TITULAR, FONT_TEXTO, FPS, lin, prog } from "../theme";
+import { C, EASE, FONT_TITULAR, FONT_TEXTO, FPS, lin, prog, tiempos } from "../theme";
 
 export type ModoObra = "video" | "verde" | "placeholder";
 
 const LX = 150; // x de la línea de tiempo
 const STOP_Y = [1000, 1720, 2440, 3160, 4180]; // posición de cada parada en el "mundo"
-const STOP_T = [2, 4, 6, 8, 11]; // segundo en que se activa cada parada
+const TT = tiempos("anteproyecto-a-entrega");
+const STOP_T = ["p1", "p2", "p3", "p4", "p5"].map(TT.ini); // segundo en que se activa cada parada (sale de la voz)
+const FONDOS = ["sitio/planos.webp", "sitio/aerea.webp", "sitio/planos.webp", "clips/obra-cimientos-b.mp4", "sitio/essential-fachada-atardecer.webp"];
 const SCREEN_Y = 340; // dónde queda la parada activa en pantalla
 
 const camara = (frame: number) => {
@@ -24,11 +27,12 @@ const camara = (frame: number) => {
   return interpolate(frame, keys, vals, { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: EASE });
 };
 
-export const AnteproyectoAEntrega: React.FC<BaseProps & { modoObra?: ModoObra }> = ({ showSafeZone, modoObra = "video" }) => {
+export const AnteproyectoAEntrega: React.FC<BaseProps & { modoObra?: ModoObra; voz?: boolean }> = ({ showSafeZone, modoObra = "video", voz = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const cam = camara(frame);
-  const salida = prog(frame, 12.8, 0.5);
+  const finalStart = TT.ini("final");
+  const salida = prog(frame, finalStart - 0.3, 0.5);
 
   // la línea crece hasta la parada activa
   const lineEnd = interpolate(
@@ -39,10 +43,33 @@ export const AnteproyectoAEntrega: React.FC<BaseProps & { modoObra?: ModoObra }>
   );
 
   return (
-    <Base showSafeZone={showSafeZone}>
+    <Base showSafeZone={showSafeZone} sinFondo>
+      {voz ? <Audio src={staticFile("voz/anteproyecto-a-entrega.wav")} /> : null}
+      {/* Fondos que cambian con cada paso */}
+      <FotoFondo src="sitio/hero-desktop.webp" zoom={[1.1, 1.2]} durMov={STOP_T[0]} brillo={0.7} posicion="35% center" />
+      {FONDOS.map((src, i) => {
+        const o = prog(frame, STOP_T[i] - 0.2, 0.7);
+        if (o <= 0) return null;
+        return (
+          <AbsoluteFill key={i} style={{ opacity: o }}>
+            {src.endsWith(".mp4") ? (
+              <Sequence from={Math.round((STOP_T[i] - 0.3) * FPS)} layout="none">
+                <FotoFondo src={src} video zoom={[1.2, 1.2]} blur={14} brillo={0.7} />
+              </Sequence>
+            ) : (
+              <FotoFondo src={src} desde={STOP_T[i]} durMov={4} zoom={[1.12, 1.2]} brillo={0.75} posicion={i === 2 ? "70% center" : "center"} />
+            )}
+          </AbsoluteFill>
+        );
+      })}
+      <Velo opacidad={0.66} />
+      <Degradado fuerza={0.8} />
+      <Resplandor x={15} y={30} r={45} o={0.15} />
+      <MarcaS o={0.04} />
       <AbsoluteFill style={{ opacity: 1 - salida }}>
         <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 6000, transform: `translateY(${-cam}px)` }}>
-          <Titular lineas={D.titular} y={290} size={96} start={0.1} palabraPorPalabra stagger={0.11} />
+          <Chip texto="SU CASA, PASO A PASO" y={290} start={0.1} size={26} />
+          <Titular lineas={D.titular} y={370} size={90} start={0.15} palabraPorPalabra stagger={0.13} width={1000} />
           <svg width={1080} height={6000} style={{ position: "absolute", inset: 0 }}>
             {/* bombillo */}
             <g transform="translate(860 700)">
@@ -85,18 +112,29 @@ export const AnteproyectoAEntrega: React.FC<BaseProps & { modoObra?: ModoObra }>
           <Obra y={STOP_Y[3] + 100} t={STOP_T[3]} modo={modoObra} />
           <Icono5 y={STOP_Y[4] + 110} t={STOP_T[4]} />
         </div>
-        <Etiqueta opacity={prog(frame, 0.3, 0.8)} />
+        <Progreso total={5} inicios={STOP_T} y={1430} />
+        <Etiqueta texto="Imagen referencial" opacity={prog(frame, 0.3, 0.8)} />
       </AbsoluteFill>
 
-      <TarjetaFinal lineas={D.cierre} cta={D.cta} start={13.1} />
+      <CierreFoto start={finalStart} foto="sitio/essential-fachada-frontal.webp" lineas={D.cierre} cta={D.cta} />
+      <Grano />
     </Base>
   );
 };
 
-const Lienzo: React.FC<React.PropsWithChildren<{ y: number }>> = ({ y, children }) => (
+const Tarjeta: React.FC<{ y: number; t: number }> = ({ y, t }) => {
+  const frame = useCurrentFrame();
+  const p = prog(frame, t - 0.2, 0.5);
+  return <div style={{ position: "absolute", left: 200, top: y - 40, width: 830, height: 560, opacity: p, transform: `translateY(${(1 - p) * 40}px)`, background: "rgba(27,24,18,0.75)", border: `2px solid ${C.marron}`, boxShadow: "0 40px 100px rgba(0,0,0,0.45)" }} />;
+};
+
+const Lienzo: React.FC<React.PropsWithChildren<{ y: number; t: number }>> = ({ y, t, children }) => (
+  <>
+  <Tarjeta y={y} t={t} />
   <svg width={790} height={560} viewBox="0 0 790 560" style={{ position: "absolute", left: 220, top: y, overflow: "visible" }}>
     {children}
   </svg>
+  </>
 );
 
 /** 1 · boceto de casa a lápiz */
@@ -106,7 +144,7 @@ const Icono1: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   const px = interpolate(lapiz, [0, 0.3, 0.6, 1], [150, 380, 590, 520]);
   const py = interpolate(lapiz, [0, 0.3, 0.6, 1], [440, 60, 220, 440]);
   return (
-    <Lienzo y={y}>
+    <Lienzo y={y} t={t}>
       <Trazo d="M120 452 L640 448" start={t + 0.15} dur={0.6} color={C.linea} width={3} />
       <Trazo d="M180 448 L182 206 M598 206 L600 450" start={t + 0.3} dur={0.7} color={C.crema} width={4} />
       <Trazo d="M140 214 L388 52 L640 216" start={t + 0.45} dur={0.8} color={C.naranja} width={5} />
@@ -132,7 +170,7 @@ const Icono2: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   const abre = prog(frame, t + 0.15, 0.9);
   const sello = spring({ frame: frame - (t + 1.1) * fps, fps, config: { damping: 10, stiffness: 180, mass: 0.6 } });
   return (
-    <Lienzo y={y}>
+    <Lienzo y={y} t={t}>
       <g transform={`translate(80 20)`}>
         {/* hoja: dos mitades, la derecha se despliega */}
         <rect x={0} y={0} width={300} height={420} fill={C.superficie} stroke={C.linea} strokeWidth={3} opacity={prog(frame, t, 0.4)} />
@@ -163,7 +201,7 @@ const Icono3: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   const frame = useCurrentFrame();
   const anchos = [420, 340, 470, 300];
   return (
-    <Lienzo y={y}>
+    <Lienzo y={y} t={t}>
       <rect x={60} y={0} width={620} height={500} fill={C.superficie} stroke={C.linea} strokeWidth={3} opacity={prog(frame, t, 0.5)} />
       <rect x={60} y={0} width={620} height={18} fill={C.linea} opacity={prog(frame, t, 0.5)} />
       {anchos.map((w, i) => {
@@ -188,7 +226,7 @@ const Obra: React.FC<{ y: number; t: number; modo: ModoObra }> = ({ y, t, modo }
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const p = prog(frame, t + 0.1, 0.6);
-  const zoom = 1.02 + lin(frame, t, 3) * 0.06;
+  const zoom = 1.02 + lin(frame, t, TT.dur("p4")) * 0.06;
   const X = 250, Wd = 640, Hd = 860;
   return (
     <div style={{ position: "absolute", left: X, top: y, width: Wd, height: Hd, opacity: p, transform: `scale(${0.94 + 0.06 * p})` }}>
@@ -196,7 +234,7 @@ const Obra: React.FC<{ y: number; t: number; modo: ModoObra }> = ({ y, t, modo }
         <div style={{ position: "absolute", inset: 0, background: C.verdeChroma }} />
       ) : modo === "video" ? (
         <div style={{ position: "absolute", inset: 0, overflow: "hidden", border: `3px solid ${C.linea}` }}>
-          <Sequence from={Math.round((t - 0.4) * fps)} durationInFrames={Math.round(5.5 * fps)} layout="none">
+          <Sequence from={Math.round((t - 0.4) * fps)} durationInFrames={Math.round((TT.dur("p4") + 2.5) * fps)} layout="none">
             <OffthreadVideo src={staticFile(D.obraClip)} muted style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${zoom})` }} />
           </Sequence>
           <div style={{ position: "absolute", left: 24, bottom: 22, fontFamily: FONT_TEXTO, fontWeight: 600, fontSize: 26, color: C.crema, background: "rgba(18,16,16,0.7)", padding: "6px 14px" }}>
@@ -219,7 +257,7 @@ const Icono5: React.FC<{ y: number; t: number }> = ({ y, t }) => {
   const giro = spring({ frame: frame - (t + 0.4) * fps, fps, config: { damping: 14, stiffness: 90 } });
   const luz = prog(frame, t + 1.0, 0.8);
   return (
-    <Lienzo y={y}>
+    <Lienzo y={y} t={t}>
       <defs>
         <filter id="glow5" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26" /></filter>
       </defs>

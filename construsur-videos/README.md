@@ -1,6 +1,20 @@
 # ConstruSur · Videos animados (Remotion)
 
-Videos verticales 1080×1920, 30 fps, H.264 yuv420p, **sin audio** (la música va en CapCut).
+Videos verticales 1080×1920, 30 fps, H.264 yuv420p, con **voz en off** (AAC). La música se agrega en CapCut.
+Estilo tomado del sitio constru-sur.vercel.app: Archivo 800 en titulares, fotos/video del sitio con degradado,
+marca S de agua, etiquetas naranjas en paralelogramo, contador «01 / 05» y paneles crema.
+
+## Voz en off
+- Guiones por bloques en `voz/guiones.json`. Cada video toma sus tiempos de la voz (`src/data/tiempos.json`).
+- Voz: Kokoro (modelo abierto, Apache 2.0) · voz masculina `em_alex` · español latino.
+```bash
+pip install kokoro-onnx soundfile   # + espeak-ng
+# descargar kokoro-v1.0.onnx y voices-v1.0.bin en una carpeta (ver scripts/voz.py)
+python scripts/voz.py --modelos <carpeta>          # regenera public/voz/*.wav y los tiempos
+npm run render:all
+```
+- Para una locución humana: grabe cada bloque, reemplace `public/voz/<video>.wav` y ajuste `min` en los guiones.
+
 
 ## Comandos
 ```bash
@@ -37,6 +51,10 @@ ffmpeg -i public/clips/obra-cimientos-a.mp4 -i public/clips/obra-cimientos-b.mp4
 Agregue el clip en `public/clips/<nombre>.mp4` (o foto en `public/fotos`), los subtítulos en
 `public/subs/<nombre>.srt` o `.json` (`[{start, end, text}]`), y la configuración en `src/data/reels.ts`.
 Si el clip es horizontal: `encuadre: "recorte"` (centro 9:16) o `"ajustar"` (completo sobre fondo difuminado).
+
+## Imágenes
+`public/sitio/` contiene fotos y el video del hero de constru-sur.vercel.app. Son **imágenes referenciales**
+(renders), por eso los videos llevan la etiqueta «Imagen referencial». La toma de dron es real y se rotula «Video real».
 
 ## Pendiente de confirmar con ConstruSur
 - Video 1: qué obra se muestra en la versión «con obra».

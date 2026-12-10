@@ -3,3 +3,4 @@ out
 # Tomas reales pesadas: se generan desde el video original del dron (ver README)
 public/clips/*.mp4
 !public/clips/clip-de-prueba.mp4
+modelos-voz

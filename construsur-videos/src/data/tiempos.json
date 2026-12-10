@@ -1,0 +1,232 @@
+{
+ "casa-por-etapas": {
+  "total": 17.05,
+  "bloques": {
+   "intro": {
+    "inicio": 0.25,
+    "dur": 2.4,
+    "voz": 1.68
+   },
+   "e1": {
+    "inicio": 2.65,
+    "dur": 2.1,
+    "voz": 1.378
+   },
+   "e2": {
+    "inicio": 4.75,
+    "dur": 2.1,
+    "voz": 1.237
+   },
+   "e3": {
+    "inicio": 6.85,
+    "dur": 2.1,
+    "voz": 1.435
+   },
+   "e4": {
+    "inicio": 8.95,
+    "dur": 2.1,
+    "voz": 1.29
+   },
+   "e5": {
+    "inicio": 11.05,
+    "dur": 2.4,
+    "voz": 1.432
+   },
+   "final": {
+    "inicio": 13.45,
+    "dur": 3.4,
+    "voz": 2.111
+   }
+  }
+ },
+ "casa-por-etapas-con-obra": {
+  "total": 20.25,
+  "bloques": {
+   "intro": {
+    "inicio": 0.25,
+    "dur": 2.4,
+    "voz": 1.68
+   },
+   "e1": {
+    "inicio": 2.65,
+    "dur": 2.1,
+    "voz": 1.378
+   },
+   "e2": {
+    "inicio": 4.75,
+    "dur": 2.1,
+    "voz": 1.237
+   },
+   "e3": {
+    "inicio": 6.85,
+    "dur": 2.1,
+    "voz": 1.435
+   },
+   "e4": {
+    "inicio": 8.95,
+    "dur": 2.1,
+    "voz": 1.29
+   },
+   "e5": {
+    "inicio": 11.05,
+    "dur": 2.4,
+    "voz": 1.432
+   },
+   "obra": {
+    "inicio": 13.45,
+    "dur": 3.2,
+    "voz": 1.809
+   },
+   "final": {
+    "inicio": 16.65,
+    "dur": 3.4,
+    "voz": 2.111
+   }
+  }
+ },
+ "a-donde-va-su-dinero": {
+  "total": 20.986,
+  "bloques": {
+   "intro": {
+    "inicio": 0.25,
+    "dur": 2.4,
+    "voz": 1.653
+   },
+   "s1": {
+    "inicio": 2.65,
+    "dur": 1.847,
+    "voz": 1.327
+   },
+   "s2": {
+    "inicio": 4.497,
+    "dur": 1.262,
+    "voz": 0.742
+   },
+   "s3": {
+    "inicio": 5.759,
+    "dur": 1.2,
+    "voz": 0.502
+   },
+   "s4": {
+    "inicio": 6.959,
+    "dur": 1.2,
+    "voz": 0.677
+   },
+   "s5": {
+    "inicio": 8.159,
+    "dur": 1.6,
+    "voz": 0.768
+   },
+   "pida": {
+    "inicio": 9.759,
+    "dur": 1.864,
+    "voz": 1.344
+   },
+   "k1": {
+    "inicio": 11.623,
+    "dur": 1.952,
+    "voz": 1.432
+   },
+   "k2": {
+    "inicio": 13.574,
+    "dur": 1.9,
+    "voz": 1.38
+   },
+   "k3": {
+    "inicio": 15.474,
+    "dur": 1.711,
+    "voz": 1.191
+   },
+   "final": {
+    "inicio": 17.186,
+    "dur": 3.6,
+    "voz": 2.887
+   }
+  }
+ },
+ "anteproyecto-a-entrega": {
+  "total": 19.181,
+  "bloques": {
+   "intro": {
+    "inicio": 0.25,
+    "dur": 3.131,
+    "voz": 2.611
+   },
+   "p1": {
+    "inicio": 3.381,
+    "dur": 2.2,
+    "voz": 1.63
+   },
+   "p2": {
+    "inicio": 5.581,
+    "dur": 2.2,
+    "voz": 1.47
+   },
+   "p3": {
+    "inicio": 7.781,
+    "dur": 2.2,
+    "voz": 1.175
+   },
+   "p4": {
+    "inicio": 9.981,
+    "dur": 3.2,
+    "voz": 1.079
+   },
+   "p5": {
+    "inicio": 13.181,
+    "dur": 2.4,
+    "voz": 1.833
+   },
+   "final": {
+    "inicio": 15.581,
+    "dur": 3.4,
+    "voz": 2.332
+   }
+  }
+ },
+ "mitos-y-realidades": {
+  "total": 26.892,
+  "bloques": {
+   "intro": {
+    "inicio": 0.25,
+    "dur": 2.51,
+    "voz": 1.99
+   },
+   "m1": {
+    "inicio": 2.76,
+    "dur": 2.374,
+    "voz": 1.854
+   },
+   "r1": {
+    "inicio": 5.134,
+    "dur": 3.052,
+    "voz": 2.532
+   },
+   "m2": {
+    "inicio": 8.186,
+    "dur": 3.349,
+    "voz": 2.829
+   },
+   "r2": {
+    "inicio": 11.535,
+    "dur": 4.302,
+    "voz": 3.782
+   },
+   "m3": {
+    "inicio": 15.836,
+    "dur": 2.315,
+    "voz": 1.795
+   },
+   "r3": {
+    "inicio": 18.151,
+    "dur": 5.141,
+    "voz": 4.62
+   },
+   "final": {
+    "inicio": 23.292,
+    "dur": 3.4,
+    "voz": 1.961
+   }
+  }
+ }
+}

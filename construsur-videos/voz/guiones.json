@@ -1,0 +1,54 @@
+{
+  "_nota": "Voz en off por bloques. Cada bloque dura lo que tarda su frase (+ respiro) o su 'min' en segundos, lo que sea mayor. Los videos toman sus tiempos de aquí: si cambia un texto, corra `npm run voz` y la animación se reajusta.",
+  "casa-por-etapas": [
+    { "id": "intro", "texto": "Así se construye una casa.", "min": 2.4 },
+    { "id": "e1", "texto": "Primero, los cimientos.", "min": 2.1 },
+    { "id": "e2", "texto": "Luego, la estructura.", "min": 2.1 },
+    { "id": "e3", "texto": "Se levantan las paredes.", "min": 2.1 },
+    { "id": "e4", "texto": "Se coloca el techo.", "min": 2.1 },
+    { "id": "e5", "texto": "Y llegan los acabados.", "min": 2.4 },
+    { "id": "final", "texto": "¿Empezamos la suya? Conversemos hoy.", "min": 3.4 }
+  ],
+  "casa-por-etapas-con-obra": [
+    { "id": "intro", "texto": "Así se construye una casa.", "min": 2.4 },
+    { "id": "e1", "texto": "Primero, los cimientos.", "min": 2.1 },
+    { "id": "e2", "texto": "Luego, la estructura.", "min": 2.1 },
+    { "id": "e3", "texto": "Se levantan las paredes.", "min": 2.1 },
+    { "id": "e4", "texto": "Se coloca el techo.", "min": 2.1 },
+    { "id": "e5", "texto": "Y llegan los acabados.", "min": 2.4 },
+    { "id": "obra", "texto": "Y así se ve en una obra real.", "min": 3.2 },
+    { "id": "final", "texto": "¿Empezamos la suya? Conversemos hoy.", "min": 3.4 }
+  ],
+  "a-donde-va-su-dinero": [
+    { "id": "intro", "texto": "¿Sabe a dónde va su dinero?", "min": 2.4 },
+    { "id": "s1", "texto": "Diseño y permisos.", "min": 1.3 },
+    { "id": "s2", "texto": "Obra gris.", "min": 1.2 },
+    { "id": "s3", "texto": "Techo.", "min": 1.2 },
+    { "id": "s4", "texto": "Acabados.", "min": 1.2 },
+    { "id": "s5", "texto": "Y entrega.", "min": 1.6 },
+    { "id": "pida", "texto": "Antes de firmar, pida:", "min": 1.6 },
+    { "id": "k1", "texto": "presupuesto por etapas,", "min": 1.3 },
+    { "id": "k2", "texto": "avance verificable,", "min": 1.3 },
+    { "id": "k3", "texto": "y reportes claros.", "min": 1.6 },
+    { "id": "final", "texto": "Pida que se lo expliquen antes de firmar. Cotice hoy.", "min": 3.6 }
+  ],
+  "anteproyecto-a-entrega": [
+    { "id": "intro", "texto": "¿Cuántos pasos hay entre una idea y sus llaves?", "min": 2.8 },
+    { "id": "p1", "texto": "Uno: idea y anteproyecto.", "min": 2.2 },
+    { "id": "p2", "texto": "Dos: planos y permisos.", "min": 2.2 },
+    { "id": "p3", "texto": "Tres: presupuesto.", "min": 2.2 },
+    { "id": "p4", "texto": "Cuatro: la obra.", "min": 3.2 },
+    { "id": "p5", "texto": "Y cinco: la entrega de sus llaves.", "min": 2.4 },
+    { "id": "final", "texto": "¿En qué paso está usted? Conversemos hoy.", "min": 3.4 }
+  ],
+  "mitos-y-realidades": [
+    { "id": "intro", "texto": "Tres mitos de construir su casa.", "min": 2.2 },
+    { "id": "m1", "texto": "Necesito planos para cotizar.", "min": 1.8 },
+    { "id": "r1", "texto": "Realidad: puede empezar con o sin anteproyecto.", "min": 2.6 },
+    { "id": "m2", "texto": "Cuando empieza la obra, pierdo el control del dinero.", "min": 1.8 },
+    { "id": "r2", "texto": "Realidad: puede pedir presupuesto por etapas y reportes de avance.", "min": 2.6 },
+    { "id": "m3", "texto": "Construir siempre se atrasa.", "min": 1.8 },
+    { "id": "r3", "texto": "Realidad: un cronograma claro y comunicación constante reducen las sorpresas.", "min": 2.6 },
+    { "id": "final", "texto": "¿Tiene otra duda? Conversemos hoy.", "min": 3.4 }
+  ]
+}

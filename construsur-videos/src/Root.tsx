@@ -1,6 +1,6 @@
 import { Composition, Folder } from "remotion";
 import { reels } from "./data/reels";
-import { FPS, H, W } from "./theme";
+import { FPS, H, W, tiempos } from "./theme";
 import { ADondeVaSuDinero } from "./videos/ADondeVaSuDinero";
 import { AnteproyectoAEntrega } from "./videos/AnteproyectoAEntrega";
 import { CasaPorEtapas } from "./videos/CasaPorEtapas";
@@ -14,13 +14,13 @@ export const RemotionRoot: React.FC = () => (
   <>
     <Folder name="Animados">
       <Composition id="prueba-tarjeta" component={PruebaTarjeta} durationInFrames={90} {...base} defaultProps={{ showSafeZone: false }} />
-      <Composition id="casa-por-etapas" component={CasaPorEtapas} durationInFrames={420} {...base} defaultProps={{ showSafeZone: false, conObra: false }} />
-      <Composition id="casa-por-etapas-con-obra" component={CasaPorEtapas} durationInFrames={510} {...base} defaultProps={{ showSafeZone: false, conObra: true }} />
-      <Composition id="a-donde-va-su-dinero" component={ADondeVaSuDinero} durationInFrames={420} {...base} defaultProps={{ showSafeZone: false }} />
-      <Composition id="anteproyecto-a-entrega" component={AnteproyectoAEntrega} durationInFrames={450} {...base} defaultProps={{ showSafeZone: false, modoObra: "video" as const }} />
-      <Composition id="anteproyecto-a-entrega-verde" component={AnteproyectoAEntrega} durationInFrames={450} {...base} defaultProps={{ showSafeZone: false, modoObra: "verde" as const }} />
-      <Composition id="anteproyecto-a-entrega-marcador" component={AnteproyectoAEntrega} durationInFrames={450} {...base} defaultProps={{ showSafeZone: false, modoObra: "placeholder" as const }} />
-      <Composition id="mitos-y-realidades" component={MitosYRealidades} durationInFrames={450} {...base} defaultProps={{ showSafeZone: false }} />
+      <Composition id="casa-por-etapas" component={CasaPorEtapas} durationInFrames={tiempos("casa-por-etapas").frames} {...base} defaultProps={{ showSafeZone: false, conObra: false }} />
+      <Composition id="casa-por-etapas-con-obra" component={CasaPorEtapas} durationInFrames={tiempos("casa-por-etapas-con-obra").frames} {...base} defaultProps={{ showSafeZone: false, conObra: true }} />
+      <Composition id="a-donde-va-su-dinero" component={ADondeVaSuDinero} durationInFrames={tiempos("a-donde-va-su-dinero").frames} {...base} defaultProps={{ showSafeZone: false }} />
+      <Composition id="anteproyecto-a-entrega" component={AnteproyectoAEntrega} durationInFrames={tiempos("anteproyecto-a-entrega").frames} {...base} defaultProps={{ showSafeZone: false, modoObra: "video" as const }} />
+      <Composition id="anteproyecto-a-entrega-verde" component={AnteproyectoAEntrega} durationInFrames={tiempos("anteproyecto-a-entrega").frames} {...base} defaultProps={{ showSafeZone: false, modoObra: "verde" as const }} />
+      <Composition id="anteproyecto-a-entrega-marcador" component={AnteproyectoAEntrega} durationInFrames={tiempos("anteproyecto-a-entrega").frames} {...base} defaultProps={{ showSafeZone: false, modoObra: "placeholder" as const }} />
+      <Composition id="mitos-y-realidades" component={MitosYRealidades} durationInFrames={tiempos("mitos-y-realidades").frames} {...base} defaultProps={{ showSafeZone: false }} />
     </Folder>
     <Folder name="ReelReal">
       {Object.entries(reels).map(([id, config]) => (
