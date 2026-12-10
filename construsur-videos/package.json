@@ -33,6 +33,7 @@
     "render:reel": "node scripts/render.mjs --reel",
     "render:all": "node scripts/render.mjs all",
     "qa": "node scripts/render.mjs --qa",
-    "voz": "python3 scripts/voz.py --modelos modelos-voz"
+    "voz": "python3 scripts/voz.py --modelos modelos-voz",
+    "voz:grabada": "python3 scripts/voz_grabada.py"
   }
 }

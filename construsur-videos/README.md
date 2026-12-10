@@ -13,7 +13,14 @@ pip install kokoro-onnx soundfile   # + espeak-ng
 python scripts/voz.py --modelos <carpeta>          # regenera public/voz/*.wav y los tiempos
 npm run render:all
 ```
-- Para una locución humana: grabe cada bloque, reemplace `public/voz/<video>.wav` y ajuste `min` en los guiones.
+- **Voz actual: ElevenLabs (voz de Josué).** Los audios originales están en `voz/elevenlabs/<video>.mp3`
+  (todas las frases del guion en orden). `scripts/voz_grabada.py` corta cada frase alineándola palabra por
+  palabra con el guion (Whisper) y regenera la pista y los tiempos:
+```bash
+pip install faster-whisper soundfile
+python scripts/voz_grabada.py            # o: python scripts/voz_grabada.py mitos-y-realidades
+npm run render:all
+```
 
 
 ## Comandos
